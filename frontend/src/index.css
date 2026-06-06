@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.shadow-glow {
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+}
