@@ -1,4 +1,4 @@
-import Trip from "../models/Trip.js";
+import Trip from "../models/trip.js";
 
 // ✅ SAVE TRIP
 export const saveTrip = async (req, res) => {
