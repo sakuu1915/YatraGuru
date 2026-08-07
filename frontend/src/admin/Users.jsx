@@ -24,7 +24,7 @@ export default function Users() {
         sessionStorage.getItem("token");
 
       const res = await axios.get(
-        "http://localhost:5000/api/auth/users",
+        `${import.meta.env.VITE_API_URL}/api/auth/users`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

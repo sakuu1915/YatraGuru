@@ -32,7 +32,7 @@ export default function AdminAddDestination() {
 
   const fetchDestinations = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/destinations");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/destinations`);
 
       console.log(res.data);
 
@@ -68,7 +68,7 @@ export default function AdminAddDestination() {
         /* UPDATE */
 
         await axios.put(
-          `http://localhost:5000/api/destinations/${editingId}`,
+          `${import.meta.env.VITE_API_URL}/api/destinations/${editingId}`,
           form,
           {
             headers: {
@@ -81,7 +81,7 @@ export default function AdminAddDestination() {
       } else {
         /* ADD */
 
-        await axios.post("http://localhost:5000/api/destinations", form, {
+        await axios.post(`${import.meta.env.VITE_API_URL}/api/destinations`, form, {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -121,7 +121,7 @@ export default function AdminAddDestination() {
     try {
       const token = localStorage.getItem("token");
 
-      await axios.delete(`http://localhost:5000/api/destinations/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/destinations/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

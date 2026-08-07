@@ -65,7 +65,7 @@ const TravelSearch = () => {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:5000/api/itinerary",
+        `${import.meta.env.VITE_API_URL}/api/itinerary`,
         payload,
         {
           headers: {

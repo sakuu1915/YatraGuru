@@ -192,7 +192,7 @@ const Results = () => {
                 .replace(/approx/gi, "")
                 .trim();
 
-              const res = await axios.get("http://localhost:5000/api/geocode", {
+              const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/geocode`, {
                 params: {
                   city: `${cleanPlace}, ${destination}`,
                 },
@@ -221,7 +221,7 @@ const Results = () => {
 
         const validLocations = results.filter(Boolean);
         const destinationRes = await axios.get(
-          "http://localhost:5000/api/geocode",
+          `${import.meta.env.VITE_API_URL}/api/geocode`,
           {
             params: {
               city: destination,
@@ -274,7 +274,7 @@ filteredLocations.forEach((loc) => {
 
         const main = locations[0];
 
-        const res = await axios.get("http://localhost:5000/api/hotels", {
+        const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/hotels`, {
           params: {
             lat: main.lat,
             lng: main.lng,
@@ -335,12 +335,12 @@ filteredLocations.forEach((loc) => {
         if (!token) return;
 
         const res = await axios.post(
-          "http://localhost:5000/api/trip/share",
+          `${import.meta.env.VITE_API_URL}/api/trip/share`,
           { itinerary },
           { headers: { Authorization: `Bearer ${token}` } },
         );
 
-        setShareLink(`http://localhost:3000/share/${res.data.tripId}`);
+        setShareLink(`${import.meta.env.VITE_API_URL}/share/${res.data.tripId}`);
       } catch (err) {
         console.log("Share link error:", err);
       }
@@ -367,7 +367,7 @@ filteredLocations.forEach((loc) => {
         },
       ]);
 
-      const res = await axios.post("http://localhost:5000/api/edit-itinerary", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/edit-itinerary`, {
         message: msg,
         currentItinerary: itinerary,
       });
@@ -404,7 +404,7 @@ filteredLocations.forEach((loc) => {
 
   const optimizeBudget = async () => {
     try {
-      const res = await axios.post("http://localhost:5000/api/optimize", {
+      const res = await axios.post(`${import.meta.env.VITE_API_URL}/api/optimize`, {
         itinerary,
         budget: userBudget,
       });
@@ -444,7 +444,7 @@ filteredLocations.forEach((loc) => {
   const saveTrip = async () => {
     try {
       await axios.post(
-        "http://localhost:5000/api/trip/save",
+        `${import.meta.env.VITE_API_URL}/api/trip/save`,
         {
           itinerary,
         },
@@ -475,7 +475,7 @@ filteredLocations.forEach((loc) => {
     setLoadingPlace(true);
 
     try {
-      const res = await axios.get("http://localhost:5000/api/place-details", {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/place-details`, {
         params: {
           place: placeName,
         },

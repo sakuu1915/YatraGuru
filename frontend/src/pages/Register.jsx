@@ -49,7 +49,7 @@ const Register =() => {
       setMsg("");
 
       const res = await axios.post(
-        "http://localhost:5000/api/auth/register",
+        `${import.meta.env.VITE_API_URL}/api/auth/register`,
         {
           name: form.name,
           email: form.email,
@@ -76,7 +76,7 @@ const Register =() => {
 
   const handleGoogleLogin = () => {
     window.location.href =
-      "http://localhost:5000/api/auth/google";
+      `${import.meta.env.VITE_API_URL}/api/auth/google`;
   };
 
   return (

@@ -14,7 +14,7 @@ const ReviewSection = ({ place }) => {
     sessionStorage.getItem("token");
 
   // ✅ FIXED API
-  const API = `http://localhost:5000/api/reviews/${encodeURIComponent(
+  const API = `${import.meta.env.VITE_API_URL}/api/reviews/${encodeURIComponent(
     place
   )}`;
 
@@ -54,7 +54,7 @@ const ReviewSection = ({ place }) => {
       setLoading(true);
 
       await axios.post(
-        "http://localhost:5000/api/reviews",
+        `${import.meta.env.VITE_API_URL}/api/reviews`,
         {
           place,
           rating,

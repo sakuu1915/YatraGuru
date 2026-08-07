@@ -6,7 +6,7 @@ const FavoriteButton = ({ place }) => {
   return (
     <button
       onClick={() =>
-        axios.post("http://localhost:5000/api/favorite", {
+        axios.post(`${import.meta.env.VITE_API_URL}/api/favorite`, {
           place,
           user: user?.email,
         })

@@ -9,7 +9,7 @@ export default function Share() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/api/trip/${id}`)
+      .get(`${import.meta.env.VITE_API_URL}/api/trip/${id}`)
       .then((res) => setTrip(res.data));
   }, []);
 

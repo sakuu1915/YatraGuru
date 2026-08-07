@@ -80,7 +80,7 @@ export default function Experiences() {
       setLoading(true);
 
       const res = await axios.post(
-        "http://localhost:5000/api/experience-ai",
+        `${import.meta.env.VITE_API_URL}/api/experience-ai`,
         {
           prompt:
             prompt ||

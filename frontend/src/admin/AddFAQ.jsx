@@ -10,7 +10,7 @@ export default function AddFAQ() {
   /* ================= FETCH FAQS ================= */
   const fetchFaqs = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/faqs");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/faqs`);
       setFaqs(res.data || []);
     } catch (err) {
       console.log(err);
@@ -28,7 +28,7 @@ export default function AddFAQ() {
     try {
       if (editingId) {
         // UPDATE FAQ
-        await axios.put(`http://localhost:5000/api/faqs/${editingId}`, {
+        await axios.put(`${import.meta.env.VITE_API_URL}/api/faqs/${editingId}`, {
           question,
           answer,
         });
@@ -36,7 +36,7 @@ export default function AddFAQ() {
         setEditingId(null);
       } else {
         // CREATE FAQ
-        await axios.post("http://localhost:5000/api/faqs", {
+        await axios.post(`${import.meta.env.VITE_API_URL}/api/faqs`, {
           question,
           answer,
         });
@@ -53,7 +53,7 @@ export default function AddFAQ() {
   /* ================= DELETE FAQ ================= */
   const deleteFaq = async (id) => {
     try {
-      await axios.delete(`http://localhost:5000/api/faqs/${id}`);
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/faqs/${id}`);
       fetchFaqs();
     } catch (err) {
       console.log(err);

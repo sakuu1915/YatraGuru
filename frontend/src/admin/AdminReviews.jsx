@@ -12,7 +12,7 @@ export default function AdminReviews() {
   const fetchReviews = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:5000/api/reviews"
+        `${import.meta.env.VITE_API_URL}/api/reviews`
       );
 
       setReviews(res.data);
@@ -28,7 +28,7 @@ export default function AdminReviews() {
         localStorage.getItem("token");
 
       await axios.delete(
-        `http://localhost:5000/api/reviews/${id}`,
+        `${import.meta.env.VITE_API_URL}/api/reviews/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

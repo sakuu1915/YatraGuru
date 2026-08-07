@@ -76,7 +76,7 @@ export default function Dashboard() {
   /* ================= SOCKET ================= */
 
   useEffect(() => {
-    const socket = io("http://localhost:5000");
+    const socket = io(`${import.meta.env.VITE_API_URL}`);
 
     return () => socket.disconnect();
   }, []);
@@ -87,7 +87,7 @@ export default function Dashboard() {
     try {
       setLoading(true);
 
-      const res = await axios.get("http://localhost:5000/api/trip/all", {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/trip/all`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -114,7 +114,7 @@ export default function Dashboard() {
     if (!token) return;
 
     axios
-      .get("http://localhost:5000/api/favorites", {
+      .get(`${import.meta.env.VITE_API_URL}/api/favorites`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -131,7 +131,7 @@ export default function Dashboard() {
     setSelectedPlace(place);
 
     const res = await axios.get(
-      `http://localhost:5000/api/destination-info/${encodeURIComponent(place)}`
+      `${import.meta.env.VITE_API_URL}/api/destination-info/${encodeURIComponent(place)}`
     );
 
     setPlaceInfo(res.data.data);
@@ -145,7 +145,7 @@ export default function Dashboard() {
   if (!token) return;
 
   axios
-    .get("http://localhost:5000/api/reviews/myreviews", {
+    .get(`${import.meta.env.VITE_API_URL}/api/reviews/myreviews`, {
       headers: {
         Authorization: `Bearer ${token}`,
       },
@@ -183,7 +183,7 @@ export default function Dashboard() {
     if (!result.isConfirmed) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/trip/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/trip/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -211,7 +211,7 @@ export default function Dashboard() {
     if (!result.isConfirmed) return;
 
     try {
-      await axios.delete(`http://localhost:5000/api/favorites/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/favorites/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },

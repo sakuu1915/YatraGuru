@@ -17,7 +17,7 @@ const GuidePage = () => {
     const fetchGuide = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/guide-ai/${slug}`
+          `${import.meta.env.VITE_API_URL}/api/guide-ai/${slug}`
         );
 
         const data = res.data;

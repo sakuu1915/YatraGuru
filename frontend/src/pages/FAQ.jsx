@@ -30,7 +30,7 @@ export default function FAQ() {
       setLoading(true);
 
       const res = await axios.get(
-        "http://localhost:5000/api/faqs"
+        `${import.meta.env.VITE_API_URL}/api/faqs`
       );
 
       setFaqs(res.data);

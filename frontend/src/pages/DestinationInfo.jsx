@@ -21,7 +21,7 @@ export default function DestinationInfo() {
   try {
 
     const res = await axios.get(
-      `http://localhost:5000/api/destination-info/${place}`
+      `${import.meta.env.VITE_API_URL}/api/destination-info/${place}`
     );
 
     setData(res.data.data);
@@ -54,7 +54,7 @@ const fetchHotelImage = async (hotelName) => {
   }
 };
     const fetchMedia = async () => {
-      const res = await axios.get("http://localhost:5000/api/media", {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/media`, {
         params: { place },
       });
 

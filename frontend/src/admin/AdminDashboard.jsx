@@ -29,13 +29,13 @@ export default function AdminDashboard() {
       // ✅ FETCH ALL DATA TOGETHER
       const [usersRes, tripsRes, reviewsRes] = await Promise.all([
         // USERS
-        axios.get("http://localhost:5000/api/auth/users", config),
+        axios.get(`${import.meta.env.VITE_API_URL}/api/auth/users`, config),
 
         // TRIPS
-        axios.get("http://localhost:5000/api/trip/admin/saved", config),
+        axios.get(`${import.meta.env.VITE_API_URL}/api/trip/admin/saved`, config),
 
         // REVIEWS
-        axios.get("http://localhost:5000/api/reviews"),
+        axios.get(`${import.meta.env.VITE_API_URL}/api/reviews`),
       ]);
 
       // ✅ USERS COUNT

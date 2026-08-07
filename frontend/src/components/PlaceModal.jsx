@@ -28,7 +28,7 @@ export default function Dashboard() {
   /* 📦 FETCH TRIPS */
   const fetchTrips = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/trip/all", {
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/trip/all`, {
         headers: { Authorization: `Bearer ${token}` },
       });
       setTrips(res.data.trips || []);
@@ -46,7 +46,7 @@ export default function Dashboard() {
     if (!token) return;
 
     axios
-      .get("http://localhost:5000/api/favorites", {
+      .get(`${import.meta.env.VITE_API_URL}/api/favorites`, {
         headers: { Authorization: `Bearer ${token}` },
       })
       .then((res) => setFavorites(res.data))
@@ -55,7 +55,7 @@ export default function Dashboard() {
 
   /* 🔌 SOCKET */
   useEffect(() => {
-    const socket = io("http://localhost:5000");
+    const socket = io(`${import.meta.env.VITE_API_URL}`);
     return () => socket.disconnect();
   }, []);
 
@@ -75,7 +75,7 @@ export default function Dashboard() {
   if (!confirmDelete) return;
 
   try {
-    await axios.delete(`http://localhost:5000/api/trip/${id}`);
+    await axios.delete(`${import.meta.env.VITE_API_URL}/api/trip/${id}`);
 
     alert("🗑 Trip deleted successfully!");
     fetchTrips(); // refresh

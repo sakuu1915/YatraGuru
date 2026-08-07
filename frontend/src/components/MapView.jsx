@@ -115,7 +115,7 @@ const totalDuration = routes.reduce(
 
         try {
           const res = await fetch(
-            `http://localhost:5000/api/route?start=${start}&end=${end}`,
+            `${import.meta.env.VITE_API_URL}/api/route?start=${start}&end=${end}`,
           );
 
           if (!res.ok) continue;

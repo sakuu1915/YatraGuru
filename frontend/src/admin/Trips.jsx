@@ -16,7 +16,7 @@ export default function Trips() {
       sessionStorage.getItem("token");
 
     const res = await axios.get(
-      "http://localhost:5000/api/trip/admin/saved",
+      `${import.meta.env.VITE_API_URL}/api/trip/admin/saved`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

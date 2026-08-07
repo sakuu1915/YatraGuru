@@ -16,7 +16,7 @@ export default function Reviews() {
   // ✅ Fetch Reviews
   const fetchReviews = async () => {
     try {
-      const res = await axios.get("http://localhost:5000/api/reviews");
+      const res = await axios.get(`${import.meta.env.VITE_API_URL}/api/reviews`);
 
       setReviews(res.data);
     } catch (err) {
@@ -36,7 +36,7 @@ export default function Reviews() {
     try {
       const token = localStorage.getItem("token");
 
-      await axios.delete(`http://localhost:5000/api/reviews/${id}`, {
+      await axios.delete(`${import.meta.env.VITE_API_URL}/api/reviews/${id}`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
