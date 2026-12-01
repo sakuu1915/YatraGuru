@@ -1,31 +1,67 @@
 import Review from "../models/Review.js";
 
 // ⭐ Add review
+
 export const addReview = async (req, res) => {
   try {
+    console.log("REVIEW BODY:", req.body);
+    console.log("AUTHENTICATED USER:", req.user);
+
     const { place, rating, comment } = req.body;
+
+    // Validate input
+    if (!place || !rating || !comment?.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Place, rating and comment are required",
+      });
+    }
+
+    // Check authentication
+    if (!req.user?._id) {
+      return res.status(401).json({
+        success: false,
+        message: "User not authenticated",
+      });
+    }
+
+    // Check duplicate review
     const existing = await Review.findOne({
       user: req.user._id,
       place,
     });
-     if (existing) {
+
+    if (existing) {
       return res.status(400).json({
+        success: false,
         message: "You already reviewed this place",
       });
     }
 
+    // Save review
     const review = await Review.create({
       user: req.user._id,
       place,
       rating,
-      comment,
+      comment: comment.trim(),
     });
 
-    res.status(201).json(review);
+    return res.status(201).json({
+      success: true,
+      message: "Review added successfully",
+      review,
+    });
+
   } catch (err) {
-    res.status(500).json({ message: "Error adding review" });
+    console.error("ADD REVIEW ERROR:", err);
+
+    return res.status(500).json({
+      success: false,
+      message: err.message || "Error adding review",
+    });
   }
 };
+
 
 // 📄 Get reviews
 export const getReviews = async (req, res) => {
